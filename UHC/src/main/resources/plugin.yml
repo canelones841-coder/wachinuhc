@@ -1,0 +1,18 @@
+name: UHC
+version: 1.0.0
+main: com.example.uhc.UHCPlugin
+api-version: '26.2'
+author: OpenAI
+description: Plugin completo de UHC para Paper.
+commands:
+  teams:
+    description: Abre el menú de equipos.
+    usage: /teams
+  uhc:
+    description: Administración del UHC.
+    usage: /uhc <teamsize|scenario|craft|start|stop|reload>
+    permission: uhc.admin
+permissions:
+  uhc.admin:
+    description: Permite administrar el UHC.
+    default: op

@@ -1,0 +1,22 @@
+team-size: 2
+teams-count: 12
+friendly-fire: false
+lobby-world: world
+arena-world: world
+arena-center-x: 0
+arena-center-z: 0
+team-spread-radius: 24
+border:
+  start-size: 2000.0
+  end-size: 100.0
+  shrink-seconds: 3600
+scenarios:
+  CUT_CLEAN: false
+  TIMBER: false
+  HASTEY_BOYS: false
+  TIME_BOMB: false
+  NO_FALL: false
+  FIRE_LESS: false
+crafts:
+  golden_head: true
+  light_apple: true

@@ -1,0 +1,16 @@
+#!/usr/bin/env sh
+set -eu
+GRADLE_VERSION=9.1.0
+GRADLE_USER_HOME="${GRADLE_USER_HOME:-$HOME/.gradle}"
+DIST="$GRADLE_USER_HOME/uhc-wrapper/gradle-$GRADLE_VERSION"
+if [ ! -x "$DIST/bin/gradle" ]; then
+  mkdir -p "$GRADLE_USER_HOME/uhc-wrapper"
+  ARCHIVE="$GRADLE_USER_HOME/uhc-wrapper/gradle-$GRADLE_VERSION-bin.zip"
+  if [ ! -f "$ARCHIVE" ]; then
+    if command -v curl >/dev/null 2>&1; then curl -fL "https://services.gradle.org/distributions/gradle-$GRADLE_VERSION-bin.zip" -o "$ARCHIVE"
+    elif command -v wget >/dev/null 2>&1; then wget -O "$ARCHIVE" "https://services.gradle.org/distributions/gradle-$GRADLE_VERSION-bin.zip"
+    else echo "Se necesita curl o wget para descargar Gradle." >&2; exit 1; fi
+  fi
+  unzip -q -o "$ARCHIVE" -d "$GRADLE_USER_HOME/uhc-wrapper"
+fi
+exec "$DIST/bin/gradle" "$@"
