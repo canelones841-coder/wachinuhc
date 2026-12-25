@@ -15,6 +15,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: ./UHC
+
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
@@ -39,6 +43,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: UHC-plugin
-          path: build/libs/*.jar
+          path: UHC/build/libs/*.jar
           if-no-files-found: error
           retention-days: 14
